@@ -1,3 +1,4 @@
+import SignInHint from "./SignInHint";
 import { ArrowRight, Play, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
 function HeroSection({ file, handleFileChange, handleAnalyze, loading, error, focusUpload }) {
@@ -33,6 +34,7 @@ function HeroSection({ file, handleFileChange, handleAnalyze, loading, error, fo
       </div>
 
       <div className="upload-card">
+        <SignInHint />
         <input
           type="file"
           id="contract-file"
@@ -81,7 +83,7 @@ function HeroSection({ file, handleFileChange, handleAnalyze, loading, error, fo
         )}
 
         {error && (
-          <p className="error-message">
+          <p className="error-message" role="alert">
             {error}
           </p>
         )}

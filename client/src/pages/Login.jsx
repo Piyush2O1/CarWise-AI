@@ -50,7 +50,7 @@ function Login() {
       <div className="login-card">
 
         <div className="login-logo">
-          � CarWise AI
+          <img className="brand-icon" src="/favicon.svg" alt="" /> CarWise AI
         </div>
 
         <h1>Welcome Back</h1>

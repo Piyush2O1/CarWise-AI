@@ -1,3 +1,4 @@
+import SignInHint from "../components/SignInHint";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
@@ -40,14 +41,12 @@ function AnalyzeContract() {
 
     if (selectedFile.type !== "application/pdf") {
       setError("Invalid file format.");
-      showToast("Invalid file format.", "error");
       setFile(null);
       return false;
     }
 
     if (selectedFile.size > 10 * 1024 * 1024) {
       setError("File size exceeds 10 MB.");
-      showToast("File size exceeds 10 MB.", "error");
       setFile(null);
       return false;
     }
@@ -150,8 +149,7 @@ function AnalyzeContract() {
 
   const handleAnalyze = async () => {
     if (!file) {
-      setError("Please choose a file first.");
-      showToast("Please upload a PDF contract.", "error");
+      setError("Please select a PDF to continue.");
       return;
     }
 
@@ -320,6 +318,8 @@ function AnalyzeContract() {
             Upload your contract as a PDF file to begin the AI analysis.
           </p>
 
+          <SignInHint />
+
           <input
             type="file"
             id="contract-upload"
@@ -415,7 +415,7 @@ function AnalyzeContract() {
             )}
           </button>
 
-          {error && <p className="error-message">{error}</p>}
+          {error && <p className="error-message" role="alert">{error}</p>}
 
           {toast.message && (
             <div className={`toast ${toast.type}`}>

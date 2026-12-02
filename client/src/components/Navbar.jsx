@@ -21,7 +21,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="logo">
-        � <span>CarWise AI</span>
+        <img className="brand-icon" src="/favicon.svg" alt="" /> <span>CarWise AI</span>
       </div>
 
       <div className="nav-links">

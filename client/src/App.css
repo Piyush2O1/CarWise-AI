@@ -2852,3 +2852,10 @@ input {
   .safe-pill { font-size: 8px; }
   .cta-section .cta-content { padding: 45px 18px; }
 }
+
+/* Shared brand asset and upload authentication guidance. */
+.brand-icon { width: 30px; height: 30px; flex-shrink: 0; vertical-align: middle; }
+.footer-logo, .login-logo { display: flex; align-items: center; gap: 10px; }
+.login-logo { justify-content: center; }
+.upload-card .sign-in-hint, .analyze-upload-card .sign-in-hint { margin: 0 0 16px; font-size: 14px; }
+.sign-in-hint a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

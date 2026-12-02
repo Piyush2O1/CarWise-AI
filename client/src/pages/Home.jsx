@@ -27,6 +27,7 @@ function Home() {
 
     if (selectedFile) {
       if (selectedFile.type !== "application/pdf") {
+        setFile(null);
         setError("Please select a PDF file");
         return;
       }
@@ -39,14 +40,13 @@ function Home() {
 
   const handleAnalyze = async () => {
     if (!file) {
-      setError("Please select a PDF file first");
+      setError("Please select a PDF to continue.");
       return;
     }
 
     const token = localStorage.getItem("token");
 
     if (!token) {
-      setError("Please login before analyzing a contract");
       navigate("/login");
       return;
     }

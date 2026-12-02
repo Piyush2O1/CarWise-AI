@@ -6,7 +6,7 @@ function Footer() {
 
         <div className="footer-brand">
           <div className="footer-logo">
-            � CarWise AI
+            <img className="brand-icon" src="/favicon.svg" alt="" /> CarWise AI
           </div>
 
           <p>
@@ -38,10 +38,10 @@ function Footer() {
 
           <div>
             <h4>Social</h4>
-            <a href="https://github.com" target="_blank" rel="noreferrer">
+            <a href="https://github.com/Piyush2O1" target="_blank" rel="noreferrer">
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/piyush-mani-tripathi-b26184343/" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
           </div>
