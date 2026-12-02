@@ -2859,3 +2859,23 @@ input {
 .login-logo { justify-content: center; }
 .upload-card .sign-in-hint, .analyze-upload-card .sign-in-hint { margin: 0 0 16px; font-size: 14px; }
 .sign-in-hint a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Dashboard account and notification disclosures */
+.dash-brand { text-decoration: none; }
+.dash-header-actions { position: relative; }
+.dash-icon-button, .dash-profile { min-width: 44px; min-height: 44px; justify-content: center; }
+.dash-profile-copy { min-width: 0; max-width: 160px; }
+.dash-profile-copy b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-avatar { flex-shrink: 0; }
+.dash-header-panel { position: absolute; top: calc(100% + 12px); right: 0; width: min(340px, calc(100vw - 34px)); max-height: min(480px, calc(100dvh - 100px)); overflow: auto; padding: 20px; border: 1px solid var(--dash-line); border-radius: 14px; background: var(--dash-panel-solid); box-shadow: 0 20px 55px #0008; overflow-wrap: anywhere; }
+.dash-header-panel h2 { margin: 0 0 8px; font-size: 17px; }
+.dash-header-panel p { color: var(--dash-muted); font-size: 13px; }
+.dash-header-panel ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.dash-logout-button, .dash-notification { width: 100%; min-height: 44px; border: 1px solid var(--dash-line); border-radius: 8px; background: transparent; color: var(--dash-ink); padding: 12px; text-align: left; cursor: pointer; }
+.dash-logout-button { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+.dash-notification { display: grid; gap: 7px; margin-top: 8px; overflow-wrap: anywhere; }
+.dash-notification > span { color: var(--dash-muted); font-size: 12px; }
+.dash-unread-label { display: inline-block; margin-left: 8px; color: var(--dash-sky); font-size: 11px; }
+.dash-logout-button:hover, .dash-notification:hover { background: #38bdf815; }
+.dash-topbar :focus-visible { outline: 2px solid var(--dash-sky); outline-offset: 3px; }
+@media (max-width: 620px) { .dash-profile-copy { display: none; } }

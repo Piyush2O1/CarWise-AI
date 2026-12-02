@@ -1,3 +1,4 @@
+import DashboardHeader from "../components/DashboardHeader";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
@@ -5,11 +6,9 @@ import {
   Activity,
   ArrowDownRight,
   ArrowRight,
-  Bell,
   CalendarDays,
   Check,
   CheckCircle2,
-  ChevronDown,
   CircleDollarSign,
   Clock3,
   Download,
@@ -18,7 +17,6 @@ import {
   FileText,
   Gauge,
   History,
-  LogOut,
   MoreHorizontal,
   Plus,
   ShieldCheck,
@@ -58,30 +56,6 @@ const getRelativeTime = (date) => {
   if (days === 1) return "Yesterday";
   return `${days} days ago`;
 };
-
-function DashboardHeader({ navigate }) {
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
-
-  return (
-    <header className="dash-topbar">
-      <button className="dash-brand" onClick={() => navigate("/dashboard")}>
-        <span className="dash-brand-mark"><ShieldCheck size={19} /></span>
-        <span>CarWise AI</span>
-      </button>
-      <div className="dash-breadcrumb"><span>Workspace</span><ChevronDown size={14} /><b>/</b><strong>Dashboard</strong></div>
-      <div className="dash-header-actions">
-        <button className="dash-icon-button" aria-label="Notifications"><Bell size={18} /><i /></button>
-        <button className="dash-profile" onClick={handleLogout} title="Log out">
-          <span className="dash-avatar">P</span><span className="dash-profile-copy"><b>Piyush</b><small>Personal workspace</small></span><ChevronDown size={15} />
-        </button>
-        <button className="dash-mobile-logout" onClick={handleLogout} aria-label="Log out"><LogOut size={17} /></button>
-      </div>
-    </header>
-  );
-}
 
 function TrendSparkline({ tone = "blue", points = "0,34 14,29 28,32 42,20 56,23 70,10 86,14 100,4" }) {
   return <svg className={`trend-sparkline ${tone}`} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points={points} /></svg>;
@@ -225,7 +199,7 @@ const parseCurrencyToNumber = (value) => {
     return sum + savings;
   }, 0);
 
-  return <div className="dashboard-shell"><DashboardHeader navigate={navigate} /><main className="dashboard-page"><div className="dash-welcome"><div><span className="dash-kicker">CarWise AI / WORKSPACE</span><h1>Good evening, Piyush <span>👋</span></h1><p>Monitor your contracts, identify hidden risks, and make smarter financial decisions with AI.</p><div className="dash-hero-meta"><span><i className="pulse-dot" /> Workspace synced</span><span><CalendarDays size={14} /> {totalContracts} contracts tracked</span></div></div><div className="hero-score-panel"><div className="hero-score-ring"><strong>{averageRiskScore}</strong><small>AI score</small></div><div><span>Portfolio health</span><b>{averageRiskScore >= 70 ? "Looking strong" : "Ready to improve"}</b><small>Based on analyzed contracts</small></div><Sparkles className="hero-score-sparkle" size={18} /></div></div>{error && <div className="dash-error"><ShieldAlert size={17} />{error}</div>}{loading ? <div className="dash-loading"><div /><div /><div /><div /></div> : contracts.length === 0 ? <EmptyState navigate={navigate} /> : <><section className="dash-stats-grid"><StatCard icon={FileText} label="Total contracts" value={totalContracts} detail="Across your workspace" trend="12%" tone="blue" /><StatCard icon={ShieldAlert} label="High risk" value={highRiskContracts.length} detail="Contracts needing review" trend="4%" tone="red" points="0,22 14,19 28,28 42,15 56,21 70,9 86,17 100,4" /><StatCard icon={ShieldCheck} label="Safe contracts" value={safeContracts.length} detail="Low risk portfolio" trend="18%" tone="green" points="0,31 14,26 28,29 42,18 56,22 70,12 86,10 100,3" /><StatCard icon={Gauge} label="Average AI score" value={averageRiskScore} detail="Safety across analyses" trend="8%" tone="cyan" /><StatCard icon={CircleDollarSign} label="Money saved" value={formatCurrency(moneySaved)} detail="Potential value identified" trend="22%" tone="amber" /><StatCard icon={Clock3} label="Need review" value={highRiskContracts.length + analyzedContracts.filter(({ summary }) => summary.riskLevel === "MEDIUM RISK").length} detail="Open recommendations" trend="2%" tone="purple" /></section><QuickActions navigate={navigate} /><div className="dash-content-grid"><div><div className="dash-charts-grid"><RiskChart analyzedContracts={analyzedContracts} /><ScoreChart analyzedContracts={analyzedContracts} /></div><RecentContracts contracts={analyzedContracts} navigate={navigate} setContracts={setContracts} /><Timeline contracts={analyzedContracts} /></div><AIInsights averageRiskScore={averageRiskScore} safeCount={safeContracts.length} moneySaved={moneySaved} latestContract={analyzedContracts[0]?.contract} /></div></>}</main></div>;
+  return <div className="dashboard-shell"><DashboardHeader navigate={navigate} contracts={contracts} loading={loading} contractsError={error} /><main className="dashboard-page"><div className="dash-welcome"><div><span className="dash-kicker">CarWise AI / WORKSPACE</span><h1>Your contract dashboard <span>👋</span></h1><p>Monitor your contracts, identify hidden risks, and make smarter financial decisions with AI.</p><div className="dash-hero-meta"><span><i className="pulse-dot" /> Workspace synced</span><span><CalendarDays size={14} /> {totalContracts} contracts tracked</span></div></div><div className="hero-score-panel"><div className="hero-score-ring"><strong>{averageRiskScore}</strong><small>AI score</small></div><div><span>Portfolio health</span><b>{averageRiskScore >= 70 ? "Looking strong" : "Ready to improve"}</b><small>Based on analyzed contracts</small></div><Sparkles className="hero-score-sparkle" size={18} /></div></div>{error && <div className="dash-error"><ShieldAlert size={17} />{error}</div>}{loading ? <div className="dash-loading"><div /><div /><div /><div /></div> : contracts.length === 0 ? <EmptyState navigate={navigate} /> : <><section className="dash-stats-grid"><StatCard icon={FileText} label="Total contracts" value={totalContracts} detail="Across your workspace" trend="12%" tone="blue" /><StatCard icon={ShieldAlert} label="High risk" value={highRiskContracts.length} detail="Contracts needing review" trend="4%" tone="red" points="0,22 14,19 28,28 42,15 56,21 70,9 86,17 100,4" /><StatCard icon={ShieldCheck} label="Safe contracts" value={safeContracts.length} detail="Low risk portfolio" trend="18%" tone="green" points="0,31 14,26 28,29 42,18 56,22 70,12 86,10 100,3" /><StatCard icon={Gauge} label="Average AI score" value={averageRiskScore} detail="Safety across analyses" trend="8%" tone="cyan" /><StatCard icon={CircleDollarSign} label="Money saved" value={formatCurrency(moneySaved)} detail="Potential value identified" trend="22%" tone="amber" /><StatCard icon={Clock3} label="Need review" value={highRiskContracts.length + analyzedContracts.filter(({ summary }) => summary.riskLevel === "MEDIUM RISK").length} detail="Open recommendations" trend="2%" tone="purple" /></section><QuickActions navigate={navigate} /><div className="dash-content-grid"><div><div className="dash-charts-grid"><RiskChart analyzedContracts={analyzedContracts} /><ScoreChart analyzedContracts={analyzedContracts} /></div><RecentContracts contracts={analyzedContracts} navigate={navigate} setContracts={setContracts} /><Timeline contracts={analyzedContracts} /></div><AIInsights averageRiskScore={averageRiskScore} safeCount={safeContracts.length} moneySaved={moneySaved} latestContract={analyzedContracts[0]?.contract} /></div></>}</main></div>;
 }
 
 export default Dashboard;
