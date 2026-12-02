@@ -118,7 +118,18 @@ const loginUser = async (req, res) => {
   }
 };
 
+const getCurrentUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select("name");
+    if (!user) return res.status(401).json({ message: "User not found" });
+    res.json({ user: { id: user._id, name: user.name } });
+  } catch (error) {
+    res.status(500).json({ message: "Unable to load account" });
+  }
+};
+
 module.exports = {
+  getCurrentUser,
   registerUser,
   loginUser,
 };
